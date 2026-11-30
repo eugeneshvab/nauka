@@ -217,6 +217,21 @@ summary:hover {color:#1c725b}
 .feedback b {display:block}
 .answer-review {padding-left:20px;color:var(--sub)}
 .answer-review li {margin-block:6px}
+.quiz-external {display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;color:#e5efc0;font-weight:750}
+.paper-tests .section-head > p {max-width:32ch}
+.test-list {padding:0;margin:0;list-style:none;border-top:1px solid var(--line)}
+.test-list > li {display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:14px 25px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.test-list h3 {font-size:clamp(1.7rem,3.5vw,2.5rem);margin:4px 0 7px}
+.test-publisher {color:var(--forest);font-size:.82rem;font-weight:800}
+.test-list p:not(.test-publisher) {color:var(--sub)}
+.test-actions {align-self:center}
+.test-link {display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 11px;border:1px solid #a5bba9;border-radius:5px;background:#e7efe1;text-decoration:none;font-weight:800}
+.test-link::after {content:"↗";font-size:1.1em}
+.test-link:hover {background:#d8e9d9;text-decoration:underline}
+.test-print {font-size:.85rem;margin-top:7px}
+.test-key {border:0}
+.test-key summary {font-size:.91rem}
+.test-key .detail {padding-bottom:5px}
 .link-source {font-weight:800;color:#265d47}
 .sources {padding-block:45px}
 .sources h2 {font-size:clamp(2.85rem,4.6vw,4.4rem);margin-bottom:12px}
@@ -237,7 +252,7 @@ summary:hover {color:#1c725b}
 }
 @media(max-width:660px) {
   .wrap {width:calc(100% - 32px)}
-  .header-nav a:first-child {display:none}
+  .header-nav .wide-nav {display:none}
   .header-nav {gap:0}
   .cover {min-height:479px;align-items:start;margin-top:13px}
   .cover-image {object-position:55% 50%}
@@ -259,6 +274,7 @@ summary:hover {color:#1c725b}
   .glacier-photo figcaption {padding:7px 8px;font-size:.86rem}
   .explanation {min-height:0}
   .quiz-layout {gap:19px}
+  .test-list > li {grid-template-columns:minmax(0,1fr);gap:10px;padding-block:15px}
   .quiz-section h2 {font-size:clamp(2.5rem,11.5vw,3.6rem)}
   .map-tag.sea {top:2%;font-size:.58rem}
 
@@ -479,7 +495,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="#start"><span aria-hidden="true" class="compass">↗</span>Geografia · klasa 7</a>
-    <nav class="header-nav" aria-label="Skróty"><a href="#pasy">Mapa Polski</a><a class="quiz-link" href="#quiz">Mini-kartkówka</a></nav>
+    <nav class="header-nav" aria-label="Skróty"><a class="wide-nav" href="#pasy">Mapa Polski</a><a class="wide-nav" href="#sprawdziany">Sprawdziany</a><a class="quiz-link" href="#quiz">Mini-kartkówka</a></nav>
   </div>
 </header>
 <main class="wrap" id="tresc">
@@ -790,6 +806,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <header class="quiz-intro">
         <p class="eyebrow">Sprawdź się</p><h2 id="quiz-heading">Mini‑kartkówka</h2>
         <p>Trzy rundy po pięć pytań. Po każdej odpowiedzi zobaczysz krótkie wyjaśnienie.</p>
+        <a class="quiz-external" href="#sprawdziany">Przejdź do gotowych sprawdzianów <span aria-hidden="true">↓</span></a>
       </header>
       <div class="quiz-card" id="quiz-app" hidden>
         <div id="quiz-play">
@@ -815,16 +832,57 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
   </section>
 
+  <section class="chapter paper-tests" id="sprawdziany" aria-labelledby="sprawdziany-h">
+    <header class="section-head">
+      <div><p class="eyebrow">Geografia · klasa 7</p><h2 id="sprawdziany-h">Gotowe sprawdziany</h2></div>
+      <p>Otwórz arkusz i rozwiąż go na kartce. Część zestawów obejmuje też tematy spoza listy nauczyciela.</p>
+    </header>
+    <ul class="test-list">
+      <li>
+        <div>
+          <p class="test-publisher">WSiP · arkusz do druku</p>
+          <h3>Położenie i środowisko przyrodnicze Polski</h3>
+          <p>Oryginalny sprawdzian z mapami, formami polodowcowymi, surowcami i klimatogramami.</p>
+        </div>
+        <div class="test-actions">
+          <a class="test-link" href="https://wsip.pl/upload/2017/04/Preprint%20B_Geografia.pdf" target="_blank" rel="noopener">Pobierz materiały WSiP · PDF</a>
+          <p class="test-print">W pobranym pliku wydrukuj strony PDF <strong>57–60</strong> (wersja A) albo <strong>61–64</strong> (wersja B).</p>
+          <details class="test-key">
+            <summary>Klucz i punktacja WSiP</summary>
+            <p class="detail">W tym samym pliku klucz A jest na stronie PDF 65, a klucz B na stronie 66.</p>
+          </details>
+        </div>
+      </li>
+      <li>
+        <div>
+          <p class="test-publisher">NaukaGo · wersja do druku</p>
+          <h3>Środowisko przyrodnicze Polski, część 1</h3>
+          <p>Dwie grupy z zadaniami o lodowcach, złożach i klimacie. Odpowiedzi są na końcu arkusza.</p>
+        </div>
+        <div class="test-actions"><a class="test-link" href="https://naukago.com/geografia/klasa-7/sprawdziany/wsip/dzial-1/do-druku" target="_blank" rel="noopener">Otwórz arkusz NaukaGo</a></div>
+      </li>
+      <li>
+        <div>
+          <p class="test-publisher">Szkoła Podstawowa im. Moraczewskich · zestaw szkolny</p>
+          <h3>Zadania do egzaminu klasyfikacyjnego</h3>
+          <p>Zrób zadania <strong>4–9, 11, 13 i 16–17</strong>. Ćwiczysz rzeźbę po zlodowaceniach, klimat, wpływ pogody, mapę złóż i rozpoznawanie gleb.</p>
+        </div>
+        <div class="test-actions"><a class="test-link" href="https://moracz.edu.pl/ed/zagadnienia_geografia_klasa_7.pdf#page=1" target="_blank" rel="noopener">Otwórz zestaw szkolny · PDF</a></div>
+      </li>
+      <li>
+        <div>
+          <p class="test-publisher">ZPE · powtórka online</p>
+          <h3>Środowisko przyrodnicze Polski na tle Europy</h3>
+          <p>Dopasuj surowce do miejsc występowania oraz ilustracje do podpisów. Na koniec uzupełnij mapę myśli.</p>
+        </div>
+        <div class="test-actions"><a class="test-link" href="https://zpe.gov.pl/watek/LP1Cc5yryJ/12/b/12-poznaj-swoj-kraj-czyli-srodowisko-przyrodnicze-polski-na-tle-europy-podsumowanie/PYYS3c6MP" target="_blank" rel="noopener">Otwórz ćwiczenia ZPE</a></div>
+      </li>
+    </ul>
+  </section>
+
   <section class="sources" id="materialy" aria-labelledby="sources-h">
     <h2 id="sources-h">Materiały do powtórki</h2>
     <div class="sources-grid">
-      <details open>
-        <summary>Testy z wynikami</summary>
-        <ul class="detail">
-          <li><a href="https://eugeneshvab.github.io/nauka/geo-4ze9770sfn/#gory-lodowce">Góry i lodowce</a> · <a href="https://eugeneshvab.github.io/nauka/geo-4ze9770sfn/#rzezba-surowce">Rzeźba Polski i surowce</a></li>
-          <li><a href="https://eugeneshvab.github.io/nauka/geo-4ze9770sfn/#gleby">Gleby Polski</a> · <a href="https://eugeneshvab.github.io/nauka/geo-4ze9770sfn/#klimat">Klimat i pogoda</a></li>
-        </ul>
-      </details>
       <details>
         <summary>Lekcje i ćwiczenia z ZPE</summary>
         <ul class="detail">
